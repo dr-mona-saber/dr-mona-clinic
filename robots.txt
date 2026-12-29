@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dr-mona-saber.github.io/dr-mona-clinic/sitemap.xml
