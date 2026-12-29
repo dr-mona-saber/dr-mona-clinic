@@ -230,6 +230,66 @@ footer .small{margin-top:26px;font-size:.88rem;opacity:.75;border-top:1px solid 
 .method p{margin:2px 0 0;color:var(--muted);font-size:.92rem;line-height:1.65}
 .method .star{display:inline-block;background:var(--brand);color:#fff;font-family:"Cairo";font-weight:900;font-size:.8rem;padding:2px 12px;border-radius:999px;margin-top:8px}
 .feature-card .cta{margin-top:auto;padding-top:20px}
+nav a.nav-book{background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff}
+nav a.nav-book:hover{background:var(--brand)}
+.booking-shell{display:grid;gap:0;overflow:hidden;background:var(--surface);border:2px solid var(--brand);
+  border-radius:26px;box-shadow:var(--shadow)}
+@media(min-width:900px){.booking-shell{grid-template-columns:.82fr 1.18fr}}
+.booking-intro{background:linear-gradient(160deg,var(--navy),#3a2a72 60%,var(--brand));color:#fff;padding:30px 26px}
+@media(prefers-color-scheme:dark){.booking-intro{background:linear-gradient(160deg,#241741,#3d1c4e 60%,#7a1450)}}
+.booking-intro h2{color:#fff;font-size:clamp(1.6rem,4.5vw,2.15rem);font-weight:900}
+.booking-intro>p{opacity:.94;margin:10px 0 22px}
+.booking-steps{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.booking-steps li{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start}
+.booking-steps .n{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);
+  display:grid;place-items:center;font-family:"Cairo";font-weight:900}
+.booking-steps b{font-family:"Cairo";display:block;line-height:1.5}
+.booking-steps span{font-size:.93rem;opacity:.9;line-height:1.6;display:block}
+.booking-form{padding:28px 24px 26px}
+@media(max-width:640px){.booking-form{padding:22px 18px}.booking-intro{padding:24px 20px}}
+.field{margin-bottom:18px}
+.field label,.field legend{font-family:"Cairo";font-weight:900;color:var(--navy);display:block;margin-bottom:8px;font-size:1rem}
+.field .req{color:var(--brand)}
+.field input[type="text"],.field input[type="tel"],.field input[type="date"],.field select,.field textarea{
+  width:100%;min-height:54px;padding:12px 15px;border:1.5px solid var(--line);border-radius:14px;
+  background:var(--surface);color:var(--ink);font:inherit;font-size:16px;line-height:1.5}
+.field textarea{min-height:84px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid color-mix(in srgb,var(--brand) 35%,transparent);border-color:var(--brand)}
+.field input[aria-invalid="true"]{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 6%,var(--surface))}
+.field .hint-text{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+.field .error-text{color:var(--brand);font-weight:800;font-size:.92rem;margin:6px 0 0;display:none}
+.field .error-text.show{display:block}
+fieldset.field{border:0;margin-inline:0;padding:0}
+.clinic-choices{display:grid;gap:10px}
+@media(min-width:620px){.clinic-choices{grid-template-columns:repeat(3,1fr)}}
+.clinic-choice{position:relative}
+.clinic-choice input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.clinic-choice .box{display:block;height:100%;border:1.5px solid var(--line);border-radius:16px;padding:14px 15px;background:var(--surface);cursor:pointer}
+.clinic-choice .box b{font-family:"Cairo";font-weight:900;color:var(--navy);display:block;font-size:1.08rem}
+.clinic-choice .box span{display:block;color:var(--muted);font-size:.9rem;line-height:1.6}
+.clinic-choice .box .ph{color:var(--brand);font-weight:800}
+.clinic-choice input:checked+.box{border-color:var(--brand);background:var(--surface2);box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 30%,transparent)}
+.clinic-choice input:focus-visible+.box{outline:3px solid color-mix(in srgb,var(--brand) 45%,transparent);outline-offset:2px}
+.form-grid{display:grid;gap:0 16px}
+@media(min-width:620px){.form-grid{grid-template-columns:1fr 1fr}}
+.date-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.date-chip{border:1.5px solid var(--line);background:var(--surface2);color:var(--navy);font-family:"Cairo";font-weight:800;
+  font-size:.9rem;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:42px}
+.date-chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.booking-alert{display:none;border-radius:16px;padding:14px 16px;margin:0 0 18px;font-size:.97rem;line-height:1.7}
+.booking-alert.show{display:block}
+.booking-alert.ok{background:color-mix(in srgb,#1faa55 13%,var(--surface));border:1.5px solid #1faa55}
+.booking-alert.warn{background:color-mix(in srgb,#f59e0b 16%,var(--surface));border:1.5px solid #d97706}
+.booking-alert b{font-family:"Cairo"}
+.booking-alert .alert-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.booking-alert .alert-actions button{font-family:"Cairo";font-weight:900;font-size:.92rem;padding:9px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+#useNearestBtn{background:var(--brand);border:2px solid var(--brand);color:#fff}
+#sendAnywayBtn{background:transparent;border:2px solid var(--muted);color:var(--ink)}
+.booking-actions{display:grid;gap:10px}
+.booking-actions .btn{justify-content:center;width:100%;font-size:1.05rem;min-height:56px;cursor:pointer}
+.booking-actions .btn-call-alt{background:var(--surface);border-color:var(--navy);color:var(--navy)}
+.booking-actions .btn-copy-booking{background:transparent;border-color:var(--line);color:var(--muted);min-height:48px;font-size:.95rem}
+.booking-note{color:var(--muted);font-size:.9rem;margin:14px 0 0;text-align:center;line-height:1.7}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 
 </style>
@@ -243,6 +303,7 @@ footer .small{margin-top:26px;font-size:.88rem;opacity:.75;border-top:1px solid 
     <a href="#services">الخدمات</a>
     <a href="#surgeries">العمليات والولادة</a>
     <a href="#clinics">العيادات والمواعيد</a>
+    <a class="nav-book" href="#booking">احجزي موعدك</a>
     <a href="#awareness">التوعية</a>
     <a href="#certificates">الشهادات والخبرة</a>
     <a href="#contact">تواصل وحجز</a>
@@ -258,8 +319,9 @@ footer .small{margin-top:26px;font-size:.88rem;opacity:.75;border-top:1px solid 
         <div class="role">أخصائية أمراض النساء والتوليد</div>
         <p class="lead">راحتك وسلامتك تهمنا. متابعة دقيقة للحمل والولادة في مستشفيات مدينة بني سويف، وجراحات استئصال الرحم وجراحات التصليح بفريق طبي نسائي متكامل، وسونار رباعي الأبعاد — في عيادات بني سويف وسمسطا ودشطوط.</p>
         <div class="cta">
-          <a class="btn btn-primary" href="#clinics">العيادات والمواعيد</a>
-          <a class="btn btn-wa" href="https://wa.me/201158741822" target="_blank" rel="noopener">احجزي على واتساب</a>
+          <a class="btn btn-primary" href="#booking">احجزي موعدك من هنا</a>
+          <a class="btn btn-ghost" href="#clinics">العيادات والمواعيد</a>
+          <a class="btn btn-wa" href="https://wa.me/201158741822" target="_blank" rel="noopener">واتساب سمسطا</a>
         </div>
         <div class="stats">
           <div class="stat"><b>17 سنة</b><span>خبرة طبية</span></div>
@@ -273,7 +335,7 @@ footer .small{margin-top:26px;font-size:.88rem;opacity:.75;border-top:1px solid 
     </div>
     <div class="today" id="todayBox" role="status">
       <div class="dot" aria-hidden="true">🗓️</div>
-      <div><b id="todayTitle">مواعيد العيادات</b><p id="todayText">بني سويف السبت والثلاثاء 10 صباحًا · سمسطا الأحد والأربعاء 1 ظهرًا · دشطوط الجمعة 3 عصرًا</p></div>
+      <div><b id="todayTitle">مواعيد العيادات</b><p id="todayText">بني سويف السبت والأربعاء 10 صباحًا · سمسطا الأحد والثلاثاء 1 ظهرًا · دشطوط الجمعة 3 عصرًا</p></div>
     </div>
   </div>
 </header>
@@ -439,7 +501,7 @@ footer .small{margin-top:26px;font-size:.88rem;opacity:.75;border-top:1px solid 
     <div class="cards c3">
       <article class="card clinic">
         <h3 class="city">عيادة بني سويف</h3>
-        <div class="when">السبت والثلاثاء · 10 صباحًا</div>
+        <div class="when">السبت والأربعاء · 10 صباحًا</div>
         <p class="addr"><b>برج الجزيرة الطبي</b><br>بني سويف</p>
         <div class="actions">
           <a class="btn btn-primary" href="tel:+201113053274">اتصال <span class="phone">01113053274</span></a>
@@ -451,7 +513,7 @@ footer .small{margin-top:26px;font-size:.88rem;opacity:.75;border-top:1px solid 
       </article>
       <article class="card clinic">
         <h3 class="city">عيادة سمسطا</h3>
-        <div class="when">الأحد والأربعاء · 1 ظهرًا</div>
+        <div class="when">الأحد والثلاثاء · 1 ظهرًا</div>
         <p class="addr"><b>برج طيف الطبي</b><br>تقاطع شارع بورسعيد مع شارع الجلاء، مقابل قهوة السيسي</p>
         <div class="actions">
           <a class="btn btn-primary" href="tel:+201158741822">اتصال <span class="phone">01158741822</span></a>
@@ -475,6 +537,99 @@ footer .small{margin-top:26px;font-size:.88rem;opacity:.75;border-top:1px solid 
       </article>
     </div>
     <div class="week" id="week" aria-label="جدول العيادات الأسبوعي"></div>
+  </div>
+</section>
+
+<section id="booking">
+  <div class="wrap">
+    <div class="booking-shell">
+      <div class="booking-intro">
+        <h2>احجزي موعدك</h2>
+        <p>احجزي من الصفحة دي مباشرة: اختاري العيادة واليوم اللي يناسبك، وهنجهز لك رسالة الحجز جاهزة برقم العيادة.</p>
+        <ol class="booking-steps">
+          <li><span class="n" aria-hidden="true">1</span><div><b>اكتبي بياناتك</b><span>الاسم ورقم الموبايل ونوع الكشف.</span></div></li>
+          <li><span class="n" aria-hidden="true">2</span><div><b>اختاري العيادة واليوم</b><span>هنقترح عليكي أقرب أيام العيادة، ولو اخترتي يوم مش يوم عيادة هننبهك.</span></div></li>
+          <li><span class="n" aria-hidden="true">3</span><div><b>ابعتي الحجز</b><span>هيفتح واتساب العيادة والرسالة جاهزة، دوسي إرسال بس. ولو معندكيش واتساب، اتصلي بالعيادة مباشرة من الزر اللي تحت النموذج.</span></div></li>
+        </ol>
+      </div>
+
+      <form class="booking-form" id="bookingForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="bkName">الاسم <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="bkName" name="name" autocomplete="name" placeholder="اسم المريضة" required>
+            <p class="error-text" id="bkNameError">من فضلك اكتبي الاسم.</p>
+          </div>
+          <div class="field">
+            <label for="bkPhone">رقم الموبايل <span class="req" aria-hidden="true">*</span></label>
+            <input type="tel" id="bkPhone" name="phone" autocomplete="tel" inputmode="tel" dir="ltr" style="text-align:right" placeholder="01xxxxxxxxx" required>
+            <p class="error-text" id="bkPhoneError">من فضلك اكتبي رقم موبايل صحيح من 11 رقم يبدأ بـ 01.</p>
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend>اختاري العيادة <span class="req" aria-hidden="true">*</span></legend>
+          <div class="clinic-choices">
+            <label class="clinic-choice">
+              <input type="radio" name="bkClinic" value="beni" checked>
+              <span class="box"><b>بني سويف</b><span>السبت والأربعاء · 10 صباحًا</span><span>برج الجزيرة الطبي</span><span class="ph phone">01113053274</span></span>
+            </label>
+            <label class="clinic-choice">
+              <input type="radio" name="bkClinic" value="samasta">
+              <span class="box"><b>سمسطا</b><span>الأحد والثلاثاء · 1 ظهرًا</span><span>برج طيف الطبي</span><span class="ph phone">01158741822</span></span>
+            </label>
+            <label class="clinic-choice">
+              <input type="radio" name="bkClinic" value="dashtut">
+              <span class="box"><b>دشطوط</b><span>الجمعة · 3 عصرًا</span><span>فوق صيدلية د. سحر يحيى</span><span class="ph phone">01113053274</span></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="bkDate">اليوم المطلوب <span class="req" aria-hidden="true">*</span></label>
+            <input type="date" id="bkDate" name="date" required>
+            <div class="date-chips" id="bkDateChips" aria-label="أقرب أيام العيادة المختارة"></div>
+            <p class="error-text" id="bkDateError">من فضلك اختاري يوم الحجز.</p>
+          </div>
+          <div class="field">
+            <label for="bkService">نوع الكشف أو الخدمة <span class="req" aria-hidden="true">*</span></label>
+            <select id="bkService" name="service" required>
+              <option value="">اختاري نوع الكشف…</option>
+              <option>كشف نساء</option>
+              <option>متابعة حمل</option>
+              <option>سونار رباعي الأبعاد 4D</option>
+              <option>تنظيم أسرة</option>
+              <option>استشارة ولادة</option>
+              <option>جراحات النساء / استئصال الرحم / جراحات التصليح</option>
+              <option>متابعة بعد الولادة أو العملية</option>
+              <option>استفسار آخر</option>
+            </select>
+            <p class="error-text" id="bkServiceError">من فضلك اختاري نوع الكشف أو الخدمة.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="bkNotes">ملاحظات <span style="color:var(--muted);font-weight:700">(اختياري)</span></label>
+          <textarea id="bkNotes" name="notes" placeholder="أي معلومة تحبي العيادة تعرفها قبل الموعد…"></textarea>
+        </div>
+
+        <div class="booking-alert" id="bkAlert" role="status" aria-live="polite">
+          <span id="bkAlertText"></span>
+          <div class="alert-actions" id="bkAlertActions" hidden>
+            <button type="button" id="useNearestBtn">اختيار أقرب يوم عيادة</button>
+            <button type="button" id="sendAnywayBtn">إرسال بالتاريخ اللي اخترته</button>
+          </div>
+        </div>
+
+        <div class="booking-actions">
+          <button type="submit" class="btn btn-wa" id="bkSubmit">إرسال الحجز على واتساب العيادة</button>
+          <a class="btn btn-call-alt" id="bkCall" href="tel:+201113053274">معندكيش واتساب؟ اتصلي بالعيادة <span class="phone" id="bkCallNumber">01113053274</span></a>
+          <button type="button" class="btn btn-copy-booking" id="bkCopy">نسخ بيانات الحجز</button>
+        </div>
+        <p class="booking-note">بياناتك بتروح في رسالة واتساب لرقم العيادة اللي اخترتيها، ومش بتتحفظ في الموقع. الحجز بيتم تأكيده لما العيادة ترد عليكي.</p>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -594,8 +749,8 @@ footer .small{margin-top:26px;font-size:.88rem;opacity:.75;border-top:1px solid 
 
 <div class="bottombar">
   <div class="inner">
-    <a class="btn btn-primary" href="tel:+201158741822">📞 اتصلي للحجز <span class="phone">01158741822</span></a>
-    <a class="btn btn-wa" href="https://wa.me/201158741822" target="_blank" rel="noopener">واتساب العيادة</a>
+    <a class="btn btn-primary" href="#booking">احجزي موعدك</a>
+    <a class="btn btn-wa" href="tel:+201158741822">📞 اتصال <span class="phone">01158741822</span></a>
   </div>
 </div>
 
@@ -605,8 +760,8 @@ footer .small{margin-top:26px;font-size:.88rem;opacity:.75;border-top:1px solid 
   var schedule = {
     0:[{city:"سمسطا",time:"1 ظهرًا",place:"برج طيف الطبي"}],
     1:[],
-    2:[{city:"بني سويف",time:"10 صباحًا",place:"برج الجزيرة الطبي"}],
-    3:[{city:"سمسطا",time:"1 ظهرًا",place:"برج طيف الطبي"}],4:[],
+    2:[{city:"سمسطا",time:"1 ظهرًا",place:"برج طيف الطبي"}],
+    3:[{city:"بني سويف",time:"10 صباحًا",place:"برج الجزيرة الطبي"}],4:[],
     5:[{city:"دشطوط",time:"3 عصرًا",place:"فوق صيدلية د. سحر يحيى"}],
     6:[{city:"بني سويف",time:"10 صباحًا",place:"برج الجزيرة الطبي"}]
   };
