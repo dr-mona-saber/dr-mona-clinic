@@ -284,13 +284,61 @@ fieldset.field{border:0;margin-inline:0;padding:0}
 .booking-alert .alert-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .booking-alert .alert-actions button{font-family:"Cairo";font-weight:900;font-size:.92rem;padding:9px 16px;border-radius:999px;cursor:pointer;min-height:44px}
 #useNearestBtn{background:var(--brand);border:2px solid var(--brand);color:#fff}
-#sendAnywayBtn{background:transparent;border:2px solid var(--muted);color:var(--ink)}
 .booking-actions{display:grid;gap:10px}
 .booking-actions .btn{justify-content:center;width:100%;font-size:1.05rem;min-height:56px;cursor:pointer}
 .booking-actions .btn-call-alt{background:var(--surface);border-color:var(--navy);color:var(--navy)}
 .booking-actions .btn-copy-booking{background:transparent;border-color:var(--line);color:var(--muted);min-height:48px;font-size:.95rem}
 .booking-note{color:var(--muted);font-size:.9rem;margin:14px 0 0;text-align:center;line-height:1.7}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+.emergency{margin:0 0 28px;border-radius:22px;padding:18px 22px;color:#fff;
+  background:linear-gradient(120deg,#8f0049,var(--brand) 45%,var(--brand2) 70%,#8f0049);
+  background-size:220% 100%;box-shadow:0 12px 36px rgba(180,0,95,.38);
+  animation:emergencyFlash 2.4s ease-in-out infinite}
+@keyframes emergencyFlash{
+  0%,100%{background-position:0% 50%;box-shadow:0 12px 30px rgba(180,0,95,.30)}
+  50%{background-position:100% 50%;box-shadow:0 12px 44px rgba(224,33,122,.55)}}
+.emergency-inner{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+.emergency .pulse-dot{flex:none;width:16px;height:16px;border-radius:50%;background:#fff;
+  box-shadow:0 0 0 0 rgba(255,255,255,.75);animation:pulseDot 1.6s ease-out infinite}
+@keyframes pulseDot{70%{box-shadow:0 0 0 16px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.emergency-text{flex:1 1 240px}
+@media(max-width:640px){
+  .emergency{padding:16px 18px}
+  .emergency .pulse-dot{margin-top:10px}
+  .emergency-actions{flex:1 1 100%}
+  .emergency-actions .btn{flex:1 1 auto;justify-content:center}
+}
+section,.booking-success,.booking-alert{scroll-margin-top:96px}
+.emergency-text strong{display:block;font-family:"Cairo";font-weight:900;
+  font-size:clamp(1.2rem,4.2vw,1.65rem);line-height:1.45}
+.emergency-text span{display:block;font-weight:700;opacity:.96;font-size:1rem}
+.emergency-actions{display:flex;flex-wrap:wrap;gap:9px}
+.emergency-actions .btn{min-height:48px;padding:9px 20px}
+.emergency-actions .btn-call-now{background:#fff;color:var(--brand)}
+.emergency-actions .btn-wa-now{background:#128c4a;color:#fff;border-color:rgba(255,255,255,.65)}
+.clinic-choice.unavailable .box{opacity:.55;border-style:dashed}
+.clinic-choice .availability{display:none;font-family:"Cairo";font-weight:900;font-size:.86rem;margin-top:6px}
+.clinic-choice .availability.show{display:block}
+.clinic-choice .availability.no{color:var(--brand)}
+.clinic-choice .availability.yes{color:#128c4a}
+.field select[aria-invalid="true"],.field input[type="date"][aria-invalid="true"]{
+  border-color:var(--brand);background:color-mix(in srgb,var(--brand) 6%,var(--surface))}
+.booking-alert.error{background:color-mix(in srgb,var(--brand) 9%,var(--surface));border:1.5px solid var(--brand)}
+#switchClinicBtn{background:transparent;border:2px solid var(--muted);color:var(--ink)}
+.booking-success{display:none;border:2px solid #1faa55;border-radius:18px;padding:20px;
+  margin:0 0 18px;background:color-mix(in srgb,#1faa55 12%,var(--surface))}
+.booking-success.show{display:block}
+.booking-success .success-head{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.booking-success .success-check{flex:none;width:46px;height:46px;border-radius:50%;background:#1faa55;
+  color:#fff;display:grid;place-items:center;font-family:"Cairo";font-weight:900;font-size:1.35rem}
+.booking-success h3{font-size:1.22rem;font-weight:900;color:var(--navy)}
+.booking-success p{margin:0 0 8px}
+.booking-success .success-summary{background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:12px 16px;margin:12px 0;font-size:.97rem;line-height:1.8}
+.booking-success .success-note{color:var(--muted);font-size:.93rem}
+.booking-success .alert-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.booking-success .alert-actions .btn{min-height:46px;padding:8px 18px;font-size:.95rem;cursor:pointer}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}
+  .emergency,.emergency .pulse-dot{animation:none}}
 
 </style>
 </head>
@@ -312,6 +360,19 @@ fieldset.field{border:0;margin-inline:0;padding:0}
 
 <header class="hero">
   <div class="wrap">
+    <div class="emergency" role="alert">
+      <div class="emergency-inner">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <div class="emergency-text">
+          <strong>حالات الولادة الطارئة: الدكتورة متواجدة في أي وقت</strong>
+          <span>متابعة حالات الولادة الطارئة متاحة في أي وقت، ليلًا أو نهارًا. للطوارئ تواصلي فورًا ولا تستني موعد العيادة.</span>
+        </div>
+        <div class="emergency-actions">
+          <a class="btn btn-call-now" href="tel:+201113053274">اتصال فوري <span class="phone">01113053274</span></a>
+          <a class="btn btn-wa-now" href="https://wa.me/201113053274" target="_blank" rel="noopener">واتساب الطوارئ</a>
+        </div>
+      </div>
+    </div>
     <div class="hero-grid">
       <div>
         <span class="eyebrow">أخصائية بمستشفى بني سويف التخصصي · خبرة 17 سنة</span>
@@ -548,8 +609,8 @@ fieldset.field{border:0;margin-inline:0;padding:0}
         <p>احجزي من الصفحة دي مباشرة: اختاري العيادة واليوم اللي يناسبك، وهنجهز لك رسالة الحجز جاهزة برقم العيادة.</p>
         <ol class="booking-steps">
           <li><span class="n" aria-hidden="true">1</span><div><b>اكتبي بياناتك</b><span>الاسم ورقم الموبايل ونوع الكشف.</span></div></li>
-          <li><span class="n" aria-hidden="true">2</span><div><b>اختاري العيادة واليوم</b><span>هنقترح عليكي أقرب أيام العيادة، ولو اخترتي يوم مش يوم عيادة هننبهك.</span></div></li>
-          <li><span class="n" aria-hidden="true">3</span><div><b>ابعتي الحجز</b><span>هيفتح واتساب العيادة والرسالة جاهزة، دوسي إرسال بس. ولو معندكيش واتساب، اتصلي بالعيادة مباشرة من الزر اللي تحت النموذج.</span></div></li>
+          <li><span class="n" aria-hidden="true">2</span><div><b>اختاري العيادة واليوم</b><span>كل عيادة لها أيامها: بني سويف السبت والأربعاء، سمسطا الأحد والثلاثاء، دشطوط الجمعة. لو اخترتي يوم مش يوم العيادة، الحجز مش هيتقبل وهنوضح لك اليوم الصح.</span></div></li>
+          <li><span class="n" aria-hidden="true">3</span><div><b>ابعتي الحجز واستني التأكيد</b><span>هيفتح واتساب العيادة والرسالة جاهزة، دوسي إرسال بس، وهتظهر لك رسالة إن طلب الحجز وصل لمنسّقة المواعيد، وهي هتأكد حجزك برسالة واتساب. ولو معندكيش واتساب، اتصلي بالعيادة مباشرة من الزر اللي تحت النموذج.</span></div></li>
         </ol>
       </div>
 
@@ -572,15 +633,15 @@ fieldset.field{border:0;margin-inline:0;padding:0}
           <div class="clinic-choices">
             <label class="clinic-choice">
               <input type="radio" name="bkClinic" value="beni" checked>
-              <span class="box"><b>بني سويف</b><span>السبت والأربعاء · 10 صباحًا</span><span>برج الجزيرة الطبي</span><span class="ph phone">01113053274</span></span>
+              <span class="box"><b>بني سويف</b><span>السبت والأربعاء · 10 صباحًا</span><span>برج الجزيرة الطبي</span><span class="ph phone">01113053274</span><span class="availability" data-availability="beni"></span></span>
             </label>
             <label class="clinic-choice">
               <input type="radio" name="bkClinic" value="samasta">
-              <span class="box"><b>سمسطا</b><span>الأحد والثلاثاء · 1 ظهرًا</span><span>برج طيف الطبي</span><span class="ph phone">01158741822</span></span>
+              <span class="box"><b>سمسطا</b><span>الأحد والثلاثاء · 1 ظهرًا</span><span>برج طيف الطبي</span><span class="ph phone">01158741822</span><span class="availability" data-availability="samasta"></span></span>
             </label>
             <label class="clinic-choice">
               <input type="radio" name="bkClinic" value="dashtut">
-              <span class="box"><b>دشطوط</b><span>الجمعة · 3 عصرًا</span><span>فوق صيدلية د. سحر يحيى</span><span class="ph phone">01113053274</span></span>
+              <span class="box"><b>دشطوط</b><span>الجمعة · 3 عصرًا</span><span>فوق صيدلية د. سحر يحيى</span><span class="ph phone">01113053274</span><span class="availability" data-availability="dashtut"></span></span>
             </label>
           </div>
         </fieldset>
@@ -614,11 +675,25 @@ fieldset.field{border:0;margin-inline:0;padding:0}
           <textarea id="bkNotes" name="notes" placeholder="أي معلومة تحبي العيادة تعرفها قبل الموعد…"></textarea>
         </div>
 
-        <div class="booking-alert" id="bkAlert" role="status" aria-live="polite">
+        <div class="booking-alert" id="bkAlert" role="alert" aria-live="assertive">
           <span id="bkAlertText"></span>
           <div class="alert-actions" id="bkAlertActions" hidden>
             <button type="button" id="useNearestBtn">اختيار أقرب يوم عيادة</button>
-            <button type="button" id="sendAnywayBtn">إرسال بالتاريخ اللي اخترته</button>
+            <button type="button" id="switchClinicBtn">تغيير العيادة لعيادة اليوم ده</button>
+          </div>
+        </div>
+
+        <div class="booking-success" id="bkSuccess" role="status" aria-live="polite" tabindex="-1">
+          <div class="success-head">
+            <span class="success-check" aria-hidden="true">✓</span>
+            <h3>تم إرسال موعد الحجز إلى منسّقة المواعيد</h3>
+          </div>
+          <p><b>سيتم تأكيد حجزكم عبر رسالة واتساب</b> من منسّقة المواعيد على رقم الموبايل اللي كتبتيه، فخلي موبايلك قريب منك.</p>
+          <div class="success-summary" id="bkSuccessSummary"></div>
+          <p class="success-note">لو واتساب فتح قدامك والرسالة جاهزة، دوسي زر الإرسال فيه عشان يوصل طلب الحجز لمنسّقة المواعيد، واستني رسالة التأكيد منها. الحجز بيبقى مؤكد بعد ما توصلك رسالتها.</p>
+          <div class="alert-actions">
+            <a class="btn btn-wa" id="bkSuccessWa" href="https://wa.me/201113053274" target="_blank" rel="noopener">فتح واتساب العيادة</a>
+            <button type="button" class="btn btn-ghost" id="bkNewBooking">حجز موعد آخر</button>
           </div>
         </div>
 
@@ -627,7 +702,7 @@ fieldset.field{border:0;margin-inline:0;padding:0}
           <a class="btn btn-call-alt" id="bkCall" href="tel:+201113053274">معندكيش واتساب؟ اتصلي بالعيادة <span class="phone" id="bkCallNumber">01113053274</span></a>
           <button type="button" class="btn btn-copy-booking" id="bkCopy">نسخ بيانات الحجز</button>
         </div>
-        <p class="booking-note">بياناتك بتروح في رسالة واتساب لرقم العيادة اللي اخترتيها، ومش بتتحفظ في الموقع. الحجز بيتم تأكيده لما العيادة ترد عليكي.</p>
+        <p class="booking-note">بياناتك بتروح في رسالة واتساب لرقم العيادة اللي اخترتيها، ومش بتتحفظ في الموقع. بعد الإرسال هتظهر لك رسالة تأكيد، ومنسّقة المواعيد هتأكد حجزك برسالة واتساب.</p>
       </form>
     </div>
   </div>
@@ -895,6 +970,349 @@ fieldset.field{border:0;margin-inline:0;padding:0}
   vids.forEach(function(v){v.addEventListener("play",function(){
     vids.forEach(function(o){if(o!==v)o.pause();});
   });});
+})();
+</script>
+<script>
+(function(){
+  // Clinic schedule: getDay() 0=Sunday ... 6=Saturday.
+  // Beni Suef Sat+Wed, Samasta Sun+Tue, Dashtut Fri. Mon+Thu: no clinic.
+  var CLINICS={
+    beni:{label:"بني سويف",days:[6,3],daysText:"السبت والأربعاء",time:"10 صباحًا",
+      place:"برج الجزيرة الطبي",phoneLocal:"01113053274",wa:"201113053274"},
+    samasta:{label:"سمسطا",days:[0,2],daysText:"الأحد والثلاثاء",time:"1 ظهرًا",
+      place:"برج طيف الطبي",phoneLocal:"01158741822",wa:"201158741822"},
+    dashtut:{label:"دشطوط",days:[5],daysText:"الجمعة",time:"3 عصرًا",
+      place:"فوق صيدلية د. سحر يحيى",phoneLocal:"01113053274",wa:"201113053274"}
+  };
+  var DAY_NAMES=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+  var MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+
+  var form=document.getElementById("bookingForm");
+  if(!form)return;
+  var nameInput=document.getElementById("bkName"),
+      phoneInput=document.getElementById("bkPhone"),
+      dateInput=document.getElementById("bkDate"),
+      serviceSelect=document.getElementById("bkService"),
+      notesInput=document.getElementById("bkNotes"),
+      chipsBox=document.getElementById("bkDateChips"),
+      alertBox=document.getElementById("bkAlert"),
+      alertText=document.getElementById("bkAlertText"),
+      alertActions=document.getElementById("bkAlertActions"),
+      nearestBtn=document.getElementById("useNearestBtn"),
+      switchBtn=document.getElementById("switchClinicBtn"),
+      callLink=document.getElementById("bkCall"),
+      callNumber=document.getElementById("bkCallNumber"),
+      copyBtn=document.getElementById("bkCopy"),
+      successBox=document.getElementById("bkSuccess"),
+      successSummary=document.getElementById("bkSuccessSummary"),
+      successWa=document.getElementById("bkSuccessWa"),
+      newBookingBtn=document.getElementById("bkNewBooking");
+  var pendingFix=null;
+
+  function todayISO(){
+    try{
+      var parts=new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Cairo",
+        year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+      var m={};parts.forEach(function(p){m[p.type]=p.value;});
+      return m.year+"-"+m.month+"-"+m.day;
+    }catch(e){
+      var d=new Date();
+      return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    }
+  }
+  function parseISO(iso){
+    if(!iso)return null;
+    var p=iso.split("-");if(p.length!==3)return null;
+    var d=new Date(+p[0],+p[1]-1,+p[2]);
+    return isNaN(d.getTime())?null:d;
+  }
+  function toISO(d){
+    return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  }
+  function formatDate(d){
+    return DAY_NAMES[d.getDay()]+" "+d.getDate()+" "+MONTHS[d.getMonth()]+" "+d.getFullYear();
+  }
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function selectedClinicKey(){
+    var r=form.querySelector('input[name="bkClinic"]:checked');
+    return r?r.value:"beni";
+  }
+  function setClinic(key){
+    var r=form.querySelector('input[name="bkClinic"][value="'+key+'"]');
+    if(r)r.checked=true;
+  }
+  function clinicKeyForDay(dow){
+    for(var key in CLINICS){if(CLINICS[key].days.indexOf(dow)>-1)return key;}
+    return null;
+  }
+  function nearestDates(key,count){
+    var out=[],d=parseISO(todayISO());
+    while(out.length<count){
+      if(CLINICS[key].days.indexOf(d.getDay())>-1)out.push(new Date(d));
+      d.setDate(d.getDate()+1);
+    }
+    return out;
+  }
+  function setError(input,errorId,valid,message){
+    var err=document.getElementById(errorId);
+    if(message)err.textContent=message;
+    err.classList.toggle("show",!valid);
+    input.setAttribute("aria-invalid",valid?"false":"true");
+    return valid;
+  }
+  function hideAlert(){alertBox.className="booking-alert";pendingFix=null;}
+  function showAlert(type,html,fix){
+    alertBox.className="booking-alert show "+type;
+    alertText.innerHTML=html;
+    pendingFix=fix||null;
+    var hasNearest=!!(fix&&fix.nearestClinic),
+        hasSwitch=!!(fix&&(fix.switchClinic||fix.switchDismiss));
+    nearestBtn.style.display=hasNearest?"":"none";
+    switchBtn.style.display=hasSwitch?"":"none";
+    if(hasNearest)nearestBtn.textContent=fix.nearestLabel;
+    if(hasSwitch)switchBtn.textContent=fix.switchLabel;
+    alertActions.hidden=!(hasNearest||hasSwitch);
+  }
+  function hideSuccess(){successBox.classList.remove("show");}
+
+  function updateCall(){
+    var c=CLINICS[selectedClinicKey()];
+    callLink.setAttribute("href","tel:+"+c.wa);
+    callNumber.textContent=c.phoneLocal;
+  }
+  function renderChips(){
+    var key=selectedClinicKey();
+    chipsBox.innerHTML="";
+    nearestDates(key,4).forEach(function(d){
+      var iso=toISO(d),chip=document.createElement("button");
+      chip.type="button";chip.className="date-chip";
+      chip.textContent=DAY_NAMES[d.getDay()]+" "+d.getDate()+" "+MONTHS[d.getMonth()];
+      chip.setAttribute("aria-pressed",dateInput.value===iso?"true":"false");
+      chip.setAttribute("aria-label","اختيار يوم "+formatDate(d)+" لعيادة "+CLINICS[key].label);
+      chip.addEventListener("click",function(){
+        dateInput.value=iso;hideSuccess();
+        setError(dateInput,"bkDateError",true);
+        hideAlert();renderChips();updateAvailability();
+      });
+      chipsBox.appendChild(chip);
+    });
+  }
+  function updateAvailability(){
+    var date=parseISO(dateInput.value);
+    form.querySelectorAll(".clinic-choice").forEach(function(label){
+      var key=label.querySelector("input").value,
+          note=label.querySelector("[data-availability]");
+      label.classList.remove("unavailable");
+      note.className="availability";note.textContent="";
+      if(!date)return;
+      var dow=date.getDay(),dayKey=clinicKeyForDay(dow);
+      if(dayKey===key){
+        note.className="availability show yes";
+        note.textContent="متاحة يوم "+DAY_NAMES[dow]+" ✓";
+      }else{
+        label.classList.add("unavailable");
+        note.className="availability show no";
+        note.textContent=dayKey?("غير متاحة يوم "+DAY_NAMES[dow])
+                               :("لا توجد عيادة يوم "+DAY_NAMES[dow]);
+      }
+    });
+  }
+  // Alert for a date that does not match the selected clinic. Returns true when valid.
+  function checkDateClinic(){
+    var date=parseISO(dateInput.value);
+    if(!date)return false;
+    if(dateInput.value<todayISO()){
+      setError(dateInput,"bkDateError",false,"اليوم ده فات، من فضلك اختاري يوم جاي.");
+      showAlert("error","<b>اليوم اللي اخترتيه فات.</b> اختاري يوم جاي من أيام العيادة، أو دوسي على أقرب يوم من الأيام المقترحة تحت التاريخ.");
+      return false;
+    }
+    var key=selectedClinicKey(),c=CLINICS[key],
+        dow=date.getDay(),dayKey=clinicKeyForDay(dow);
+    if(dayKey===key){setError(dateInput,"bkDateError",true);hideAlert();return true;}
+    setError(dateInput,"bkDateError",false,
+      "يوم "+DAY_NAMES[dow]+" مش يوم عيادة "+c.label+" ("+c.daysText+").");
+    if(dayKey){
+      var dc=CLINICS[dayKey];
+      showAlert("error",
+        "<b>يوم "+DAY_NAMES[dow]+" عيادة "+dc.label+" فقط.</b> عيادة "+c.label+
+        " مواعيدها "+c.daysText+" "+c.time+"، فمش هينفع الحجز فيها يوم "+DAY_NAMES[dow]+
+        ". أما عيادة "+dc.label+" فمواعيدها "+dc.daysText+" "+dc.time+
+        ". اختاري تغيير العيادة ل"+dc.label+" في نفس اليوم، أو أقرب يوم لعيادة "+c.label+".",
+        {nearestClinic:key,
+         nearestLabel:"أقرب يوم لعيادة "+c.label+" ("+c.daysText+")",
+         switchClinic:dayKey,
+         switchLabel:"حجز عيادة "+dc.label+" يوم "+DAY_NAMES[dow]});
+    }else{
+      showAlert("error",
+        "<b>يوم "+DAY_NAMES[dow]+" لا توجد عيادة.</b> مواعيد العيادات: بني سويف السبت والأربعاء، "+
+        "سمسطا الأحد والثلاثاء، دشطوط الجمعة. اختاري أقرب يوم لعيادة "+c.label+
+        " ("+c.daysText+") من الزر اللي تحت.",
+        {nearestClinic:key,
+         nearestLabel:"أقرب يوم لعيادة "+c.label+" ("+c.daysText+")"});
+    }
+    return false;
+  }
+  function refreshAfterFix(message){
+    updateCall();renderChips();updateAvailability();
+    setError(dateInput,"bkDateError",true);
+    showAlert("ok",message);
+  }
+  nearestBtn.addEventListener("click",function(){
+    if(!pendingFix||!pendingFix.nearestClinic)return;
+    var key=pendingFix.nearestClinic,d=nearestDates(key,1)[0];
+    setClinic(key);dateInput.value=toISO(d);hideSuccess();
+    refreshAfterFix("<b>تمام، تم اختيار عيادة "+CLINICS[key].label+" يوم "+formatDate(d)+
+      " الساعة "+CLINICS[key].time+".</b> كملي بياناتك ودوسي إرسال الحجز.");
+  });
+  switchBtn.addEventListener("click",function(){
+    if(!pendingFix)return;
+    if(pendingFix.switchDismiss){hideAlert();return;}
+    if(!pendingFix.switchClinic)return;
+    var key=pendingFix.switchClinic,date=parseISO(dateInput.value);
+    setClinic(key);hideSuccess();
+    refreshAfterFix("<b>تمام، تم تغيير العيادة إلى "+CLINICS[key].label+" يوم "+formatDate(date)+
+      " الساعة "+CLINICS[key].time+".</b> كملي بياناتك ودوسي إرسال الحجز.");
+  });
+
+  // Choosing a clinic that does not work on the already-chosen day is rejected:
+  // the day's clinic stays selected and the correct days are explained.
+  form.querySelectorAll('input[name="bkClinic"]').forEach(function(radio){
+    radio.addEventListener("change",function(){
+      hideSuccess();
+      var date=parseISO(dateInput.value),newKey=radio.value;
+      if(date&&dateInput.value>=todayISO()){
+        var dow=date.getDay(),dayKey=clinicKeyForDay(dow);
+        if(dayKey&&dayKey!==newKey){
+          var nc=CLINICS[newKey],dc=CLINICS[dayKey];
+          setClinic(dayKey);updateCall();renderChips();updateAvailability();
+          setError(dateInput,"bkDateError",true);
+          showAlert("error",
+            "<b>مش هينفع تختاري عيادة "+nc.label+" يوم "+DAY_NAMES[dow]+".</b> يوم "+
+            DAY_NAMES[dow]+" عيادة "+dc.label+" فقط، ومواعيد عيادة "+dc.label+" "+
+            dc.daysText+" "+dc.time+". أما عيادة "+nc.label+" فمواعيدها "+nc.daysText+" "+
+            nc.time+". لو عاوزة عيادة "+nc.label+"، اختاري أقرب يوم لها من الزر اللي تحت، "+
+            "أو كملي حجز عيادة "+dc.label+" يوم "+DAY_NAMES[dow]+".",
+            {nearestClinic:newKey,
+             nearestLabel:"أقرب يوم لعيادة "+nc.label+" ("+nc.daysText+")",
+             switchDismiss:true,
+             switchLabel:"تمام، أكمل حجز "+dc.label+" يوم "+DAY_NAMES[dow]});
+          alertBox.scrollIntoView({block:"nearest",behavior:"smooth"});
+          return;
+        }
+      }
+      updateCall();renderChips();updateAvailability();
+      if(date)checkDateClinic();else hideAlert();
+    });
+  });
+  dateInput.addEventListener("change",function(){
+    hideSuccess();renderChips();updateAvailability();
+    if(dateInput.value)checkDateClinic();
+    else{setError(dateInput,"bkDateError",true);hideAlert();}
+  });
+  [nameInput,phoneInput,serviceSelect,notesInput].forEach(function(el){
+    el.addEventListener("input",function(){
+      hideSuccess();
+      if(el===nameInput)setError(nameInput,"bkNameError",true);
+      if(el===phoneInput)setError(phoneInput,"bkPhoneError",true);
+      if(el===serviceSelect)setError(serviceSelect,"bkServiceError",true);
+    });
+  });
+
+  function normalizePhone(raw){
+    var s=String(raw).replace(/[٠-٩]/g,function(ch){return "٠١٢٣٤٥٦٧٨٩".indexOf(ch);})
+                     .replace(/[۰-۹]/g,function(ch){return "۰۱۲۳۴۵۶۷۸۹".indexOf(ch);})
+                     .replace(/[^\d+]/g,"");
+    if(s.indexOf("+20")===0)s="0"+s.slice(3);
+    else if(s.indexOf("0020")===0)s="0"+s.slice(4);
+    else if(s.indexOf("20")===0&&s.length===12)s="0"+s.slice(2);
+    return s;
+  }
+  function validate(){
+    var firstBad=null;
+    var name=nameInput.value.trim();
+    if(!setError(nameInput,"bkNameError",name.length>=2))firstBad=firstBad||nameInput;
+    var phone=normalizePhone(phoneInput.value);
+    if(!setError(phoneInput,"bkPhoneError",/^01\d{9}$/.test(phone)))firstBad=firstBad||phoneInput;
+    if(!dateInput.value){
+      setError(dateInput,"bkDateError",false,"من فضلك اختاري يوم الحجز.");
+      firstBad=firstBad||dateInput;
+    }else if(!checkDateClinic()){
+      firstBad=firstBad||alertBox;
+    }
+    if(!setError(serviceSelect,"bkServiceError",!!serviceSelect.value))firstBad=firstBad||serviceSelect;
+    if(firstBad){
+      if(firstBad===alertBox)alertBox.scrollIntoView({block:"center",behavior:"smooth"});
+      else{firstBad.scrollIntoView({block:"center",behavior:"smooth"});firstBad.focus({preventScroll:true});}
+      return null;
+    }
+    var key=selectedClinicKey();
+    return {name:name,phone:phone,clinicKey:key,clinic:CLINICS[key],
+            date:parseISO(dateInput.value),service:serviceSelect.value,
+            notes:notesInput.value.trim()};
+  }
+  function bookingMessage(d){
+    var lines=["طلب حجز موعد — عيادة د. منى صابر عبدالباقي",
+      "الاسم: "+d.name,
+      "رقم الموبايل: "+d.phone,
+      "العيادة: "+d.clinic.label+" ("+d.clinic.place+")",
+      "اليوم: "+formatDate(d.date)+" — الساعة "+d.clinic.time,
+      "نوع الكشف: "+d.service];
+    if(d.notes)lines.push("ملاحظات: "+d.notes);
+    lines.push("برجاء تأكيد الحجز. شكرًا لحضرتك.");
+    return lines.join("\n");
+  }
+  copyBtn.addEventListener("click",function(){
+    var d=validate();if(!d)return;
+    var text=bookingMessage(d);
+    function done(){
+      copyBtn.textContent="تم نسخ بيانات الحجز ✓";
+      setTimeout(function(){copyBtn.textContent="نسخ بيانات الحجز";},2400);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallback();});
+    }else fallback();
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");done();}catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var d=validate();if(!d)return;
+    var waUrl="https://wa.me/"+d.clinic.wa+"?text="+encodeURIComponent(bookingMessage(d));
+    successWa.setAttribute("href",waUrl);
+    successSummary.innerHTML=
+      "<b>الاسم:</b> "+escapeHtml(d.name)+"<br>"+
+      "<b>العيادة:</b> "+escapeHtml(d.clinic.label)+" ("+escapeHtml(d.clinic.place)+")<br>"+
+      "<b>الموعد:</b> "+escapeHtml(formatDate(d.date))+" — الساعة "+escapeHtml(d.clinic.time)+"<br>"+
+      "<b>نوع الكشف:</b> "+escapeHtml(d.service)+"<br>"+
+      "<b>رقم الموبايل:</b> <span class=\"phone\">"+escapeHtml(d.phone)+"</span>";
+    hideAlert();
+    successBox.classList.add("show");
+    window.open(waUrl,"_blank","noopener");
+    successBox.scrollIntoView({block:"center",behavior:"smooth"});
+    successBox.focus({preventScroll:true});
+  });
+  newBookingBtn.addEventListener("click",function(){
+    form.reset();hideSuccess();hideAlert();
+    [nameInput,phoneInput,dateInput,serviceSelect].forEach(function(el){
+      el.setAttribute("aria-invalid","false");
+    });
+    form.querySelectorAll(".error-text").forEach(function(err){err.classList.remove("show");});
+    updateCall();renderChips();updateAvailability();
+    nameInput.scrollIntoView({block:"center",behavior:"smooth"});
+    nameInput.focus({preventScroll:true});
+  });
+
+  dateInput.min=todayISO();
+  updateCall();renderChips();updateAvailability();
 })();
 </script>
 </body>
