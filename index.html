@@ -192,6 +192,24 @@ dialog#callDialog::backdrop{background:rgba(20,8,28,.62)}
 .call-box .call-actions{display:grid;gap:10px}
 .call-box .call-actions .btn{justify-content:center;width:100%}
 .call-box .btn-close{background:transparent;border-color:var(--line);color:var(--muted);cursor:pointer}
+dialog#clinicCallDialog{border:0;border-radius:24px;padding:0;width:min(94vw,460px);max-height:92vh;overflow:auto;background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+dialog#clinicCallDialog::backdrop{background:rgba(20,8,28,.62)}
+.clinic-call-box{padding:26px 22px 22px}
+.clinic-call-box h2{font-size:1.35rem;font-weight:900;color:var(--navy);text-align:center}
+.clinic-call-box>p{color:var(--muted);text-align:center;margin:8px 0 18px}
+.clinic-call-list{display:grid;gap:12px}
+.clinic-call-option{border:1.5px solid var(--line);border-radius:18px;padding:16px;background:var(--surface)}
+.clinic-call-option.selected{border-color:var(--brand);background:var(--surface2);box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 25%,transparent)}
+.clinic-call-option .opt-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.clinic-call-option h3{font-size:1.18rem;font-weight:900;color:var(--brand)}
+.clinic-call-option .selected-badge{display:none;background:var(--brand);color:#fff;font-family:"Cairo";font-weight:900;font-size:.78rem;padding:2px 12px;border-radius:999px}
+.clinic-call-option.selected .selected-badge{display:inline-block}
+.clinic-call-option .opt-when{font-family:"Cairo";font-weight:800;color:var(--navy);margin-top:2px}
+.clinic-call-option .opt-place{color:var(--muted);font-size:.93rem}
+.clinic-call-option .opt-number{font-family:"Cairo";font-weight:900;font-size:1.65rem;color:var(--brand);direction:ltr;text-align:center;letter-spacing:.04em;margin:8px 0 12px}
+.clinic-call-option .opt-actions{display:grid;grid-template-columns:1.3fr .7fr;gap:8px}
+.clinic-call-option .opt-actions .btn{justify-content:center;min-height:48px;padding:8px 10px}
+.clinic-call-close{width:100%;justify-content:center;margin-top:14px;background:transparent;border-color:var(--line);color:var(--muted);cursor:pointer}
 .lb-wrap{display:flex;flex-direction:column;max-height:92vh}
 .lb-wrap img{width:100%;height:auto;max-height:76vh;object-fit:contain;background:#140a1c}
 .lb-bar{display:flex;align-items:center;gap:8px;padding:12px 14px}
@@ -610,7 +628,7 @@ section,.booking-success,.booking-alert{scroll-margin-top:96px}
         <ol class="booking-steps">
           <li><span class="n" aria-hidden="true">1</span><div><b>اكتبي بياناتك</b><span>الاسم ورقم الموبايل ونوع الكشف.</span></div></li>
           <li><span class="n" aria-hidden="true">2</span><div><b>اختاري العيادة واليوم</b><span>كل عيادة لها أيامها: بني سويف السبت والأربعاء، سمسطا الأحد والثلاثاء، دشطوط الجمعة. لو اخترتي يوم مش يوم العيادة، الحجز مش هيتقبل وهنوضح لك اليوم الصح.</span></div></li>
-          <li><span class="n" aria-hidden="true">3</span><div><b>ابعتي الحجز واستني التأكيد</b><span>هيفتح واتساب العيادة والرسالة جاهزة، دوسي إرسال بس، وهتظهر لك رسالة إن طلب الحجز وصل لمنسّقة المواعيد، وهي هتأكد حجزك برسالة واتساب. ولو معندكيش واتساب، اتصلي بالعيادة مباشرة من الزر اللي تحت النموذج.</span></div></li>
+          <li><span class="n" aria-hidden="true">3</span><div><b>ابعتي الحجز واستني التأكيد</b><span>هيفتح واتساب العيادة والرسالة جاهزة، دوسي إرسال بس، وهتظهر لك رسالة إن طلب الحجز وصل لمنسّقة المواعيد، وهي هتأكد حجزك برسالة واتساب. ولو معندكيش واتساب، دوسي زر «اتصلي بالعيادة» اللي تحت النموذج واختاري العيادة اللي عاوزاها، وهيظهر لك رقمها للاتصال أو النسخ.</span></div></li>
         </ol>
       </div>
 
@@ -699,7 +717,7 @@ section,.booking-success,.booking-alert{scroll-margin-top:96px}
 
         <div class="booking-actions">
           <button type="submit" class="btn btn-wa" id="bkSubmit">إرسال الحجز على واتساب العيادة</button>
-          <a class="btn btn-call-alt" id="bkCall" href="tel:+201113053274">معندكيش واتساب؟ اتصلي بالعيادة <span class="phone" id="bkCallNumber">01113053274</span></a>
+          <button type="button" class="btn btn-call-alt" id="bkCall" aria-haspopup="dialog">معندكيش واتساب؟ اتصلي بالعيادة — اختاري العيادة</button>
           <button type="button" class="btn btn-copy-booking" id="bkCopy">نسخ بيانات الحجز</button>
         </div>
         <p class="booking-note">بياناتك بتروح في رسالة واتساب لرقم العيادة اللي اخترتيها، ومش بتتحفظ في الموقع. بعد الإرسال هتظهر لك رسالة تأكيد، ومنسّقة المواعيد هتأكد حجزك برسالة واتساب.</p>
@@ -817,6 +835,46 @@ section,.booking-success,.booking-alert{scroll-margin-top:96px}
       <a class="btn btn-ghost" id="callApp" href="#" target="_blank" rel="noopener">فتح تطبيق الاتصال على الجهاز ده</a>
       <button type="button" class="btn btn-close" id="callClose">إغلاق</button>
     </div>
+  </div>
+</dialog>
+
+<dialog id="clinicCallDialog" aria-labelledby="clinicCallTitle">
+  <div class="clinic-call-box">
+    <h2 id="clinicCallTitle">اختاري العيادة اللي عاوزة تكلميها</h2>
+    <p>كل عيادة لها رقمها وأيامها. دوسي «اتصال» على العيادة اللي عاوزاها، أو انسخي رقمها واتصلي من أي موبايل.</p>
+    <div class="clinic-call-list">
+      <div class="clinic-call-option" data-clinic-option="beni">
+        <div class="opt-head"><h3>عيادة بني سويف</h3><span class="selected-badge">العيادة المختارة في الحجز</span></div>
+        <div class="opt-when">السبت والأربعاء · 10 صباحًا</div>
+        <div class="opt-place">برج الجزيرة الطبي، بني سويف</div>
+        <div class="opt-number">01113053274</div>
+        <div class="opt-actions">
+          <a class="btn btn-primary" href="tel:+201113053274" data-call-label="للحجز في عيادة بني سويف اتصلي على الرقم ده من موبايلك:" aria-label="اتصال بعيادة بني سويف">📞 اتصال الآن</a>
+          <button type="button" class="btn btn-copy" data-copy-number="01113053274">نسخ الرقم</button>
+        </div>
+      </div>
+      <div class="clinic-call-option" data-clinic-option="samasta">
+        <div class="opt-head"><h3>عيادة سمسطا</h3><span class="selected-badge">العيادة المختارة في الحجز</span></div>
+        <div class="opt-when">الأحد والثلاثاء · 1 ظهرًا</div>
+        <div class="opt-place">برج طيف الطبي، سمسطا</div>
+        <div class="opt-number">01158741822</div>
+        <div class="opt-actions">
+          <a class="btn btn-primary" href="tel:+201158741822" data-call-label="للحجز في عيادة سمسطا اتصلي على الرقم ده من موبايلك:" aria-label="اتصال بعيادة سمسطا">📞 اتصال الآن</a>
+          <button type="button" class="btn btn-copy" data-copy-number="01158741822">نسخ الرقم</button>
+        </div>
+      </div>
+      <div class="clinic-call-option" data-clinic-option="dashtut">
+        <div class="opt-head"><h3>عيادة دشطوط</h3><span class="selected-badge">العيادة المختارة في الحجز</span></div>
+        <div class="opt-when">الجمعة · 3 عصرًا</div>
+        <div class="opt-place">فوق صيدلية د. سحر يحيى، دشطوط</div>
+        <div class="opt-number">01113053274</div>
+        <div class="opt-actions">
+          <a class="btn btn-primary" href="tel:+201113053274" data-call-label="للحجز في عيادة دشطوط اتصلي على الرقم ده من موبايلك:" aria-label="اتصال بعيادة دشطوط">📞 اتصال الآن</a>
+          <button type="button" class="btn btn-copy" data-copy-number="01113053274">نسخ الرقم</button>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="btn clinic-call-close" id="clinicCallClose">إغلاق</button>
   </div>
 </dialog>
 
@@ -948,7 +1006,7 @@ section,.booking-success,.booking-alert{scroll-margin-top:96px}
         var href=link.getAttribute("href");
         currentLocal=localNumber(href);
         callNumber.textContent=currentLocal;
-        callClinic.textContent=clinicByNumber[currentLocal]||"للحجز والاستفسار اتصلي على الرقم ده من موبايلك:";
+        callClinic.textContent=link.getAttribute("data-call-label")||clinicByNumber[currentLocal]||"للحجز والاستفسار اتصلي على الرقم ده من موبايلك:";
         callApp.setAttribute("href",href);
         if(callDialog.showModal)callDialog.showModal();else callDialog.setAttribute("open","");
       });
@@ -1000,8 +1058,8 @@ section,.booking-success,.booking-alert{scroll-margin-top:96px}
       alertActions=document.getElementById("bkAlertActions"),
       nearestBtn=document.getElementById("useNearestBtn"),
       switchBtn=document.getElementById("switchClinicBtn"),
-      callLink=document.getElementById("bkCall"),
-      callNumber=document.getElementById("bkCallNumber"),
+      callBtn=document.getElementById("bkCall"),
+      clinicCallDialog=document.getElementById("clinicCallDialog"),
       copyBtn=document.getElementById("bkCopy"),
       successBox=document.getElementById("bkSuccess"),
       successSummary=document.getElementById("bkSuccessSummary"),
@@ -1080,10 +1138,41 @@ section,.booking-success,.booking-alert{scroll-margin-top:96px}
   function hideSuccess(){successBox.classList.remove("show");}
 
   function updateCall(){
-    var c=CLINICS[selectedClinicKey()];
-    callLink.setAttribute("href","tel:+"+c.wa);
-    callNumber.textContent=c.phoneLocal;
+    var key=selectedClinicKey();
+    clinicCallDialog.querySelectorAll("[data-clinic-option]").forEach(function(opt){
+      opt.classList.toggle("selected",opt.getAttribute("data-clinic-option")===key);
+    });
   }
+  callBtn.addEventListener("click",function(){
+    updateCall();
+    if(clinicCallDialog.showModal)clinicCallDialog.showModal();
+    else clinicCallDialog.setAttribute("open","");
+  });
+  document.getElementById("clinicCallClose").addEventListener("click",function(){
+    clinicCallDialog.close();
+  });
+  clinicCallDialog.addEventListener("click",function(e){
+    if(e.target===clinicCallDialog)clinicCallDialog.close();
+  });
+  clinicCallDialog.querySelectorAll("[data-copy-number]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var number=btn.getAttribute("data-copy-number");
+      function done(){
+        btn.textContent="تم نسخ الرقم ✓";
+        setTimeout(function(){btn.textContent="نسخ الرقم";},2200);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(number).then(done,function(){fallback();});
+      }else fallback();
+      function fallback(){
+        var ta=document.createElement("textarea");
+        ta.value=number;ta.style.position="fixed";ta.style.opacity="0";
+        document.body.appendChild(ta);ta.select();
+        try{document.execCommand("copy");done();}catch(e){}
+        document.body.removeChild(ta);
+      }
+    });
+  });
   function renderChips(){
     var key=selectedClinicKey();
     chipsBox.innerHTML="";
